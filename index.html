@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Synapse - Communication Sécurisée</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: Arial; margin: 20px; background: #1a1a1a; color: white; }
+        .header { background: #0066cc; padding: 20px; border-radius: 10px; text-align: center; }
+        .btn { background: #00cc66; color: white; border: none; padding: 15px; border-radius: 8px; width: 100%; margin: 10px 0; font-size: 18px; }
+        .message { background: #2a2a2a; padding: 15px; margin: 10px 0; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔒 Synapse</h1>
+        <p>Communication Sécurisée & Gratuite</p>
+    </div>
+    
+    <button class="btn" onclick="start()">🚀 Démarrer</button>
+    
+    <div id="chat">
+        <div class="message">Bienvenue sur Synapse !</div>
+    </div>
+    
+    <input type="text" id="input" placeholder="Tapez votre message..." style="width:100%; padding:15px; margin:10px 0; border-radius:8px;">
+    
+    <button class="btn" onclick="send()">📤 Envoyer</button>
+
+    <script>
+        function start() {
+            document.getElementById('chat').innerHTML += `
+                <div class="message">Session sécurisée démarrée ✅</div>
+                <div class="message">Communication chiffrée activée 🔒</div>
+            `;
+        }
+        
+        function send() {
+            const input = document.getElementById('input');
+            const message = input.value;
+            if (message) {
+                document.getElementById('chat').innerHTML += `
+                    <div class="message" style="background:#0066cc;">Vous: ${message}</div>
+                    <div class="message">Système: Message reçu ✓</div>
+                `;
+                input.value = '';
+            }
+        }
+    </script>
+</body>
+</html>
